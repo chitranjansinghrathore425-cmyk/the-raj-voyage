@@ -1,13 +1,18 @@
 @tailwind base; @tailwind components; @tailwind utilities;
 @layer base {
-  :root { color-scheme: dark; }
+  :root { color-scheme: light; }
   body { @apply bg-ink text-ivory font-sans font-light leading-relaxed; }
-  h1, h2, h3 { @apply font-display leading-tight; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #F4F4F2; outline-offset: 4px; }
+  h1, h2, h3 { @apply font-display leading-tight; color: #6B1F2A; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #B08945; outline-offset: 4px; }
 }
 @layer components {
   .wrap { @apply mx-auto max-w-6xl px-6; }
   .btn { @apply inline-block border border-gold px-6 py-3 text-sm tracking-wider transition-colors hover:bg-ivory hover:text-ink; }
-  .field { @apply mt-1 block w-full border border-gold bg-ink px-3 py-3 text-base; }
+  .field { @apply mt-1 block w-full border border-gold bg-white px-3 py-3 text-base; }
   .arch { @apply bg-sand bg-cover bg-center; border-radius: 50% 50% 0 0 / 35% 35% 0 0; aspect-ratio: 3 / 4; }
 }
+/* Text over the hero photo stays light */
+main section[style] { color: #FAF6EF; }
+main section[style] h1 { color: #FAF6EF; }
+main section[style] .btn.bg-ivory { background: #FAF6EF; color: #2A1712; }
+footer { background: #4A141D; color: #FAF6EF; }
