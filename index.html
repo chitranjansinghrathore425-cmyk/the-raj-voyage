@@ -8,11 +8,17 @@
 <style>
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .policy{text-align:center;padding:16px;font:14px Jost,system-ui,sans-serif}
-.policy a{color:inherit;text-decoration:underline}
+.policy a,#consent a{color:inherit;text-decoration:underline}
 .contact{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:8px}
 .contact a{background:#111;color:#fff;border:1px solid #777;padding:12px 18px;font:400 14px Jost,system-ui,sans-serif;text-decoration:none}
 .contact a:focus-visible,.policy a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#consent{width:min(92vw,420px);box-sizing:border-box;padding:24px;background:#3D0F17;color:#FAF1E1;border:1px solid #E2BC6E;font:16px/1.6 Jost,system-ui,sans-serif}
+#consent::backdrop{background:rgba(20,4,8,.94)}
+#consent h2{margin:0 0 12px;font:500 28px 'Cormorant Garamond',Georgia,serif}
+#consent button{width:100%;margin-top:12px;padding:12px;border:1px solid #E2BC6E;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#consent #consent-agree{background:#E2BC6E;color:#3D0F17}
 </style>
+<script src="/consent.js" defer></script>
 </head>
 <body>
 <div id="root"></div>
@@ -21,6 +27,13 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <a href="https://wa.me/918769157294" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
 <a href="tel:+918769157294">Call Now</a>
 </nav>
+<dialog id="consent" aria-labelledby="consent-title">
+<h2 id="consent-title">Welcome to The Raj Voyage</h2>
+<p>Please read and accept our <a href="/policies" target="_blank">Privacy Policy, Terms and Refund Policy</a> to continue.</p>
+<p id="consent-message" role="alert"></p>
+<button type="button" id="consent-agree">I Agree</button>
+<button type="button" id="consent-disagree">Disagree</button>
+</dialog>
 <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
