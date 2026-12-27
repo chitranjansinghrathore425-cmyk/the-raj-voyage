@@ -1,0 +1,12 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base {
+  body { @apply bg-ivory text-ink font-sans font-light leading-relaxed; }
+  h1, h2, h3 { @apply font-display leading-tight; }
+  a:focus-visible { outline: 2px solid #B9A06C; outline-offset: 4px; }
+}
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-6; }
+  .btn { @apply inline-block border border-gold px-6 py-3 text-sm tracking-wider transition-colors hover:bg-gold hover:text-ink; }
+  /* Signature shape: the arched jharokha window */
+  .arch { @apply bg-sand bg-cover bg-center; border-radius: 50% 50% 0 0 / 35% 35% 0 0; aspect-ratio: 3 / 4; }
+}
