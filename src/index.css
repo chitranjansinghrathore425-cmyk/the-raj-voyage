@@ -1,18 +1,58 @@
 @tailwind base; @tailwind components; @tailwind utilities;
 @layer base {
-  :root { color-scheme: light; }
+  :root { color-scheme: dark; }
   body { @apply bg-ink text-ivory font-sans font-light leading-relaxed; }
-  h1, h2, h3 { @apply font-display leading-tight; color: #6B1F2A; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #B08945; outline-offset: 4px; }
+  h1, h2, h3 { @apply font-display leading-tight; }
+  h2 { color: #E2BC6E; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #E2BC6E; outline-offset: 4px; }
 }
 @layer components {
   .wrap { @apply mx-auto max-w-6xl px-6; }
-  .btn { @apply inline-block border border-gold px-6 py-3 text-sm tracking-wider transition-colors hover:bg-ivory hover:text-ink; }
-  .field { @apply mt-1 block w-full border border-gold bg-white px-3 py-3 text-base; }
-  .arch { @apply bg-sand bg-cover bg-center; border-radius: 50% 50% 0 0 / 35% 35% 0 0; aspect-ratio: 3 / 4; }
+  .btn { @apply inline-block border border-gold px-6 py-3 text-sm tracking-wider hover:bg-gold hover:text-ink; transition: translate .25s, background-color .25s, color .25s; }
+  .btn:hover { translate: 0 -3px; }
+  .field { @apply mt-1 block w-full border border-gold bg-ink px-3 py-3 text-base; }
+  .arch { @apply bg-sand bg-cover bg-center; border-radius: 50% 50% 0 0 / 35% 35% 0 0; aspect-ratio: 3 / 4; border: 1px solid #E2BC6E; transition: scale .5s; }
+  .group:hover .arch { scale: 1.04; }
 }
-/* Text over the hero photo stays light */
-main section[style] { color: #FAF6EF; }
-main section[style] h1 { color: #FAF6EF; }
-main section[style] .btn.bg-ivory { background: #FAF6EF; color: #2A1712; }
-footer { background: #4A141D; color: #FAF6EF; }
+
+/* Palace Curtain hero */
+main > section[style] {
+  position: relative; flex-direction: column; justify-content: center; align-items: center;
+  gap: 2rem; padding-top: 1.5rem; background: #3D0F17 !important;
+}
+main > section[style]::before {
+  content: ""; flex: none; width: min(100% - 3rem, 420px); height: 380px;
+  border: 1px solid #E2BC6E; border-radius: 190px 190px 0 0;
+  background: url(/images/hero.jpg) center / cover, linear-gradient(#C9A57B, #7A3B2E);
+  animation: curtain 1.8s ease both;
+}
+main > section[style] .wrap > * { animation: rise 1s 1s ease both; }
+main > section[style] .wrap > :nth-child(2) { animation-delay: 1.3s; }
+main > section[style] .wrap > :nth-child(3) { animation-delay: 1.6s; }
+@media (min-width: 1000px) {
+  main > section[style] { align-items: flex-start; padding-top: 0; }
+  main > section[style] .wrap { padding-bottom: 0; }
+  main > section[style] .wrap > * { max-width: 32rem; }
+  main > section[style]::before {
+    position: absolute; top: 3rem; bottom: 3rem; height: auto; width: 360px;
+    right: max(1.5rem, calc((100% - 72rem) / 2 + 1.5rem));
+  }
+}
+
+article > .arch { animation: curtain 1.6s ease both; }
+footer { background: #2A0A10; }
+body .contact a { background: #2A0A10; border-color: #E2BC6E; }
+
+@keyframes curtain { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+
+@supports (animation-timeline: view()) {
+  .group, main .border-t {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}
