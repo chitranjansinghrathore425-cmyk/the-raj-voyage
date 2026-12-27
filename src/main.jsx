@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Link, useParams, useLocation } from 'react-router-dom';
 import { destinations, journeys, experiences } from './data';
 import './index.css';
+import Plan from './Plan';
 
 const wa = (text) => `https://wa.me/918769157294?text=${encodeURIComponent(text)}`;
 const Enquire = ({ about }) => (
@@ -71,42 +72,6 @@ const List = ({ title, note, items }) => (
     ))}
   </Page>
 );
-
-const Field = ({ label, as: Tag = 'input', ...props }) => (
-  <label className="block">{label}<Tag className="field" {...props} /></label>
-);
-
-function Plan() {
-  const [link, setLink] = useState('');
-  const [arrival, setArrival] = useState('');
-  const submit = (e) => {
-    e.preventDefault();
-    const lines = [...new FormData(e.currentTarget)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
-    setLink(wa(`Hello THE RAJ VOYAGE,\n\nI would like a private Rajasthan journey.\n\n${lines.join('\n')}`));
-  };
-  return (
-    <Page title="Plan your journey">
-      <form className="max-w-xl space-y-5" onSubmit={submit} onChange={() => setLink('')}>
-        <Field label="Full name" name="Name" required autoComplete="name" />
-        <Field label="Email" name="Email" type="email" required autoComplete="email" />
-        <Field label="Mobile / WhatsApp number" name="Phone" type="tel" required autoComplete="tel" />
-        <Field label="Nationality (optional)" name="Nationality" />
-        <Field label="Destinations" name="Destinations" required />
-        <Field label="Arrival date" name="Arrival" type="date" required onChange={(e) => setArrival(e.target.value)} />
-        <Field label="Departure date" name="Departure" type="date" required min={arrival} />
-        <Field label="Adults" name="Adults" type="number" min="1" defaultValue="2" required />
-        <Field label="Children" name="Children" type="number" min="0" defaultValue="0" />
-        <Field label="Hotel preference" name="Hotel" />
-        <Field label="Transport preference" name="Transport" />
-        <Field label="Approximate budget (INR)" name="Budget" />
-        <Field label="Special requests" name="Requests" as="textarea" rows="4" maxLength="600" />
-        <p className="text-sm">Your details go into a WhatsApp message that you send yourself. This is an enquiry, not a confirmed booking.</p>
-        <button className="btn" type="submit">Prepare my enquiry</button>
-        {link && <a className="btn ml-3 bg-ivory text-ink" href={link} target="_blank" rel="noopener noreferrer">Open WhatsApp</a>}
-      </form>
-    </Page>
-  );
-}
 
 const NotFound = () => <Page title="Page not found"><Link className="underline" to="/">Return home</Link></Page>;
 const nav = [['Destinations', '/destinations'], ['Journeys', '/journeys'], ['Experiences', '/experiences'], ['Plan', '/plan'], ['About', '/about'], ['Contact', '/contact']];
