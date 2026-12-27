@@ -1,7 +1,7 @@
 export default {
   content: ['./index.html', './src/**/*.jsx'],
   theme: { extend: {
-    colors: { ink: '#0B0B0B', ivory: '#F4F4F2', gold: '#77746C', sand: '#242422' },
+    colors: { ink: '#FAF6EF', ivory: '#2A1712', gold: '#B08945', sand: '#E8DCC8' },
     fontFamily: { display: ['"Cormorant Garamond"', 'Georgia', 'serif'], sans: ['Jost', 'system-ui', 'sans-serif'] },
   } },
 };
