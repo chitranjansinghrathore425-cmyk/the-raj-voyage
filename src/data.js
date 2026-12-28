@@ -11,7 +11,7 @@ export const destinations = [
   d('chittorgarh', 'Chittorgarh', '1 day', 'A vast hilltop fort at the heart of Mewar history.', ['Chittorgarh Fort', 'Vijay Stambh', 'Rana Kumbha Palace']),
   d('bundi', 'Bundi', '1–2 days', 'A quiet town of painted palaces and stepwells.', ['Taragarh Fort', 'Bundi Palace', 'Raniji ki Baori']),
 ];
-const j = (title, days, places) => ({ title, days, places });
+const j = (title, days, places) => ({ title, days, places, price: '', overview: '' });
 export const journeys = [
   j('Jaipur Royal Heritage Experience', 3, 'Jaipur'),
   j('Udaipur Lake and Palace Journey', 3, 'Udaipur'),
@@ -21,3 +21,12 @@ export const journeys = [
   j('Rajasthan Golden Triangle Journey', 6, 'Delhi, Agra, Jaipur'),
 ];
 export const experiences = ['Royal Heritage Journeys', 'Luxury Rajasthan Tours', 'Desert Experiences', 'Palace and Fort Experiences', 'Private Cultural Experiences', 'Honeymoon Journeys', 'Wildlife Experiences', 'Custom Private Journeys'];
+
+try {
+  const res = await fetch('/api/content', { signal: AbortSignal.timeout(4000) });
+  const saved = await res.json();
+  destinations.forEach((x) => Object.assign(x, saved[`destination:${x.slug}`]));
+  journeys.forEach((x) => Object.assign(x, saved[`journey:${x.title}`]));
+} catch {
+  // Defaults above are shown if saved content cannot be loaded.
+}
