@@ -18,7 +18,7 @@ const Cards = () => (
   <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
     {destinations.map((p) => (
       <Link key={p.slug} to={`/destinations/${p.slug}`} className="group">
-        <div className="arch transition-opacity group-hover:opacity-80" style={photo(p.slug)} />
+        <div className="arch" style={photo(p.slug)} />
         <h3 className="mt-3 text-2xl">{p.name}</h3>
       </Link>
     ))}
@@ -26,7 +26,7 @@ const Cards = () => (
 );
 
 const Home = () => (<>
-  <section className="flex min-h-[85vh] items-end bg-cover bg-center" style={{ backgroundImage: 'linear-gradient(#0b0b0b55, #0b0b0b), url(/images/hero.jpg)' }}>
+  <section className="flex min-h-[85vh] items-end bg-cover bg-center" style={{ backgroundImage: 'url(/images/hero.jpg)' }}>
     <div className="wrap w-full pb-16">
       <h1 className="max-w-3xl text-5xl md:text-7xl">Discover Rajasthan. Beyond the Ordinary.</h1>
       <p className="my-6 max-w-xl">Private journeys through royal heritage, planned around you from Jaipur.</p>
@@ -90,11 +90,11 @@ function App() {
       <Route path="/" element={<Home />} />
       <Route path="/destinations" element={<Page title="Destinations"><Cards /></Page>} />
       <Route path="/destinations/:slug" element={<Destination />} />
-      <Route path="/journeys" element={<List title="Tour collections" note="Sample outlines. Routes, durations and prices are confirmed by quotation." items={journeys.map((t) => ({ name: t.title, detail: `${t.days} days (sample), ${t.places}. Price on request.` }))} />} />
+      <Route path="/journeys" element={<List title="Tour collections" note="Routes, durations and prices are confirmed by quotation." items={journeys.map((t) => ({ name: t.title, detail: `${t.days} days, ${t.places}. ${t.overview} Price: ${t.price || 'on request'}.` }))} />} />
       <Route path="/experiences" element={<List title="Experiences" note="Tell us what interests you. Availability is confirmed on enquiry." items={experiences.map((name) => ({ name }))} />} />
       <Route path="/plan" element={<Plan />} />
       <Route path="/about" element={<Page title="About us"><p className="max-w-xl">The Raj Voyage is a travel house in Jaipur, planning private journeys through Rajasthan.</p></Page>} />
-      <Route path="/contact" element={<Page title="Contact"><p>Jaipur, Rajasthan, India</p><p className="my-4"><a className="underline" href="tel:+918769157294">+91 87691 57294</a></p><Enquire about="a private journey" /></Page>} />
+      <Route path="/contact" element={<Page title="Contact"><p>Jaipur, Rajasthan, India</p><p className="my-4"><a className="underline" href="tel:+918769157294">+91 87691 57294</a></p><p className="my-4"><a className="underline" href="mailto:therajvoyage@gmail.com">therajvoyage@gmail.com</a></p><Enquire about="a private journey" /></Page>} />
       <Route path="*" element={<NotFound />} />
     </Routes></main>
     <footer className="border-t border-sand py-12"><div className="wrap">
