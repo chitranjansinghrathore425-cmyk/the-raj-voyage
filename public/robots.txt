@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/enquiries
+
+Sitemap: https://the-raj-voyage.chitranjansinghrathore425.workers.dev/sitemap.xml
